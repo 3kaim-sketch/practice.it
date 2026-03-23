@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGA BOBO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #000428, #004e92);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Math symbols falling animation */
+        .math-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .math-symbol {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Intro Screen */
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            background: radial-gradient(circle, rgba(0,0,0,0.9), rgba(0,68,40,0.8));
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 
+                0 0 10px #00ff88,
+                0 0 20px #00ff88,
+                0 0 30px #00ff88;
+            margin-bottom: 3rem;
+            animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88; }
+            to { text-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88, 0 0 40px #00ff88, 0 0 50px #00ff88; }
+        }
+
+        .enter-btn {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(45deg, #ff006e, #8338ec);
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            box-shadow: 
+                0 10px 30px rgba(255, 0, 110, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 110, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s ease;
+            z-index: 5;
+        }
+
+        .main-content.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .malala-top {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            color: #ff4757;
+            text-shadow: 0 0 20px #ff4757;
+            margin-bottom: 2rem;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .names-top {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 4rem;
+            line-height: 1.6;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .malala-bottom {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            color: #ff4757;
+            text-shadow: 0 0 20px #ff4757;
+            margin-bottom: 2rem;
+            margin-top: 4rem;
+            animation: bounceIn 1s ease-out 0.4s both;
+        }
+
+        .names-bottom {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.6;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .names-top, .names-bottom {
+                font-size: 1.2rem;
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Math falling background -->
+    <div class="math-bg" id="mathBg"></div>
+
+    <!-- Intro Screen -->
+    <div class="intro" id="intro">
+        <div class="title">MGA BOBO</div>
+        <button class="enter-btn" id="enterBtn">CLICK TO ENTER</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="malala-top">MALALA</div>
+        <div class="names-top">
+            ACEVEDA<br>
+            AGUSTIN<br>
+            DAIS<br>
+            ITAC
+        </div>
+        <div class="malala-bottom">EABABALU</div>
+        <div class="names-bottom">
+            MOLDOGO<br>
+            AT KHAIRA
+        </div>
+    </div>
+
+    <script>
+        // Generate falling math symbols
+        function createMathSymbol() {
+            const symbols = ['∫', '∑', 'π', '∞', '√', '∆', '∇', '∂', '∮', '∴', '∵', '∀', '∃', '∈', '∉', 
+                           '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '-', '×', '÷', '=', '≠', 
+                           'α', 'β', 'γ', 'θ', 'λ', 'μ', 'φ', 'ψ', 'ω'];
+            
+            const symbol = document.createElement('div');
+            symbol.className = 'math-symbol';
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.left = Math.random() * 100 + '%';
+            symbol.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            symbol.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('mathBg').appendChild(symbol);
+
+            // Remove symbol after animation
+            setTimeout(() => {
+                symbol.remove();
+            }, 7000);
+        }
+
+        // Create continuous falling symbols
+        setInterval(createMathSymbol, 300);
+        for(let i = 0; i < 10; i++) {
+            setTimeout(createMathSymbol, i * 200);
+        }
+
+        // Enter button functionality
+        document.getElementById('enterBtn').addEventListener('click', function() {
+            document.getElementById('intro').style.opacity = '0';
+            document.getElementById('intro').style.visibility = 'hidden';
+            setTimeout(() => {
+                document.getElementById('mainContent').classList.add('active');
+            }, 500);
+        });
+
+        // Click anywhere on intro to enter (optional)
+        document.getElementById('intro').addEventListener('click', function(e) {
+            if(e.target === this) {
+                document.getElementById('enterBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
